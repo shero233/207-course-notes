@@ -46,7 +46,7 @@ public class Point {
    */
   @Override
   public String toString() {
-    String coordinates = "(" + x + "," + y + ")";
+    String coordinates = "(" + x + "," +" "+ y + ")";
     return coordinates;
   }
 
