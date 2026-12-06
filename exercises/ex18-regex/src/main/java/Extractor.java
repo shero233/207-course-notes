@@ -81,10 +81,15 @@ public class Extractor {
    * @param text the text to search
    * @return the course numbers found, or an empty list if there are none (never null)
    */
-  public static List<String> findCourseNumbers(String text) {
+  public static List<String> findCourseCodes(String text) {
     List<String> results = new ArrayList<>();
-    // TODO: same loop as above, but add matcher.group(1) — the text captured by
-    //       the parenthesised (\d{3}) group — instead of the whole match.
+
+    Matcher matcher = COURSE_CODE.matcher(text);
+
+    while (matcher.find()) {
+      results.add(matcher.group());
+    }
+
     return results;
   }
 
@@ -96,8 +101,15 @@ public class Extractor {
    * @param text the text to mask
    * @return the text with each email address replaced by {@code ***}
    */
-  public static String maskEmails(String text) {
-    // TODO: get a Matcher for text from EMAIL and return matcher.replaceAll(MASK).
-    return text;
+  public static List<String> findCourseNumbers(String text) {
+    List<String> results = new ArrayList<>();
+
+    Matcher matcher = COURSE_CODE.matcher(text);
+
+    while (matcher.find()) {
+      results.add(matcher.group(1));
+    }
+
+    return results;
   }
 }
