@@ -5,6 +5,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+import javax.swing.BoxLayout;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -23,34 +24,30 @@ import javax.swing.SwingUtilities;
  * Relevant reading: 4.1 Creating and showing a window, 4.2 Java Swing visual
  * components.
  */
-public class RegistrationForm {
+public static JPanel buildForm() {
 
-  /**
-   * Builds the form panel. Change the layout here — the components you need are
-   * all present, but they are arranged in a single row rather than stacked.
-   *
-   * @return the form's root panel
-   */
-  public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
-  }
+  JPanel panel = new JPanel();
+  panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
-  /** Shows the form in a window so you can compare it with the target picture. */
-  public static void main(String[] args) {
-    SwingUtilities.invokeLater(
-        () -> {
-          JFrame frame = new JFrame("Registration");
-          frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-          frame.setContentPane(buildForm());
-          frame.pack();
-          frame.setVisible(true);
-        });
-  }
+  // First name row
+  JPanel firstNamePanel = new JPanel(new FlowLayout());
+  firstNamePanel.add(new JLabel("First name:"));
+  firstNamePanel.add(new JTextField(12));
+
+  // Last name row
+  JPanel lastNamePanel = new JPanel(new FlowLayout());
+  lastNamePanel.add(new JLabel("Last name:"));
+  lastNamePanel.add(new JTextField(12));
+
+  // Button row
+  JPanel buttonPanel = new JPanel(new FlowLayout());
+  buttonPanel.add(new JButton("Submit"));
+  buttonPanel.add(new JButton("Cancel"));
+
+  // Add all rows to the main panel
+  panel.add(firstNamePanel);
+  panel.add(lastNamePanel);
+  panel.add(buttonPanel);
+
+  return panel;
 }
