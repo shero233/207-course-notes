@@ -1,13 +1,14 @@
+
 public class Rectangle {
     private double width;
     private double height;
 
-    public Rectangle(double w,double h){
+    public Rectangle(double w, double h) {
         this.width = w;
         this.height = h;
     }
 
-    public double area(){
+    public double area() {
         return width * height;
     }
 
@@ -23,6 +24,5 @@ public class Rectangle {
 
     public boolean isLargerThan(Rectangle other) {
         return area() > other.area();
-    }
     }
 }
