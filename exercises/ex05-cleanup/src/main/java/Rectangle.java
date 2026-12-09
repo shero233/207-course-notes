@@ -13,8 +13,8 @@ public class Rectangle {
    * @param h the height of the rectangle
    */
   public Rectangle(double w, double h) {
-  this.width = w;
-  this.height = h;
+    this.width = w;
+    this.height = h;
   }
 
   /**
@@ -23,7 +23,7 @@ public class Rectangle {
    * @return the area of the rectangle
    */
   public double area() {
-  return width * height;
+    return width * height;
   }
 
   /**
@@ -32,8 +32,8 @@ public class Rectangle {
    * @param factor the scaling factor
    */
   public void scale(double factor) {
-  width = width * factor;
-  height = height * factor;
+    width = width * factor;
+    height = height * factor;
   }
 
   /**
@@ -43,6 +43,6 @@ public class Rectangle {
    * @return true if this rectangle has a larger area, false otherwise
    */
   public boolean isLargerThan(Rectangle other) {
-  return area() > other.area();
+    return area() > other.area();
   }
 }
